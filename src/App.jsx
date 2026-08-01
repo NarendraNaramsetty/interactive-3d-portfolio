@@ -167,7 +167,10 @@ import {
   Copy,
   Check,
   Clock,
-  Code2
+  Code2,
+  FileCheck,
+  Bot,
+  History
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 
@@ -821,70 +824,191 @@ function App() {
             </div>
 
             {/* Centered 3D Hero Scene Canvas */}
-            <div className="w-full max-w-5xl mx-auto h-[450px] md:h-[540px] mb-12 relative flex justify-center items-center">
+            <div className="w-full max-w-7xl mx-auto h-[290px] sm:h-[440px] md:h-[540px] mb-6 sm:mb-12 relative flex justify-center items-center">
               <View className="w-full h-full cursor-grab active:cursor-grabbing">
                 <LaptopScene />
               </View>
             </div>
 
-            {/* Featured Capabilities Section (Below 3D Animation) */}
-            <div className="max-w-5xl mx-auto mb-16 px-4">
-              <div className="text-center mb-8">
-                <div className="font-outfit text-xs text-accent-indigo uppercase font-semibold tracking-wider font-mono mb-1">Featured Capabilities</div>
-                <h3 className="text-2xl font-bold font-outfit text-zinc-900">AI Interview Preparation Platform</h3>
-                <p className="text-zinc-600 text-xs md:text-sm leading-relaxed font-outfit max-w-2xl mx-auto mt-2">
-                  Integrates Generative AI APIs to automate technical mock interview loops, dynamically formulate role-specific questions, and provide AI-assisted feedback.
-                </p>
+            {/* Mobile Feature Highlights Bar (Visible on mobile screens) */}
+            <div className="block md:hidden max-w-5xl mx-auto mb-10 px-2">
+              <div className="text-center mb-4">
+                <span className="text-[10px] font-mono font-bold uppercase text-accent-indigo bg-indigo-50 px-2 py-0.5 rounded border border-indigo-100">
+                  PrepAI Highlights
+                </span>
+                <p className="text-xs text-zinc-500 font-outfit mt-1">Tap features to explore PrepAI capabilities</p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div className="bg-white/70 backdrop-blur-sm border border-zinc-200/60 p-6 rounded-2xl flex flex-col space-y-2.5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-9 h-9 rounded-xl bg-accent-indigo/10 text-accent-indigo flex items-center justify-center mb-1">
-                    <Sparkles className="w-5 h-5" />
+              <div className="grid grid-cols-2 gap-2.5">
+                <div className="bg-white/90 backdrop-blur-md border border-indigo-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-indigo-50 text-indigo-600">
+                      <FileCheck className="w-3.5 h-3.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-indigo-600">01. ATS</span>
                   </div>
-                  <h4 className="text-sm font-bold text-zinc-900 font-outfit">Generative AI Integration</h4>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-outfit">
-                    Integrates <span className="text-zinc-800 font-bold">Generative AI APIs</span> to generate interview questions and provide basic feedback during sessions.
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">Resume Matcher</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    ATS keyword audit & profile parser.
                   </p>
                 </div>
 
-                <div className="bg-white/70 backdrop-blur-sm border border-zinc-200/60 p-6 rounded-2xl flex flex-col space-y-2.5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-9 h-9 rounded-xl bg-accent-teal/10 text-accent-teal flex items-center justify-center mb-1">
-                    <Layers className="w-5 h-5" />
+                <div className="bg-white/90 backdrop-blur-md border border-teal-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-teal-50 text-teal-600">
+                      <Mic className="w-3.5 h-3.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-teal-600">02. MOCK LAB</span>
                   </div>
-                  <h4 className="text-sm font-bold text-zinc-900 font-outfit">RESTful API Architecture</h4>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-outfit">
-                    Built with <span className="text-zinc-800 font-bold">Django REST Framework</span> and JWT authentication for secure login and data persistence.
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">Speaking Lab</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    Speech-to-text pronunciation insights.
                   </p>
                 </div>
 
-                <div className="bg-white/70 backdrop-blur-sm border border-zinc-200/60 p-6 rounded-2xl flex flex-col space-y-2.5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-9 h-9 rounded-xl bg-accent-purple/10 text-accent-purple flex items-center justify-center mb-1">
-                    <Code className="w-5 h-5" />
+                <div className="bg-white/90 backdrop-blur-md border border-purple-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-purple-50 text-purple-600">
+                      <Code2 className="w-3.5 h-3.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-purple-600">03. CODING</span>
                   </div>
-                  <h4 className="text-sm font-bold text-zinc-900 font-outfit">Interactive Dashboards</h4>
-                  <p className="text-xs text-zinc-500 leading-relaxed font-outfit">
-                    Responsive <span className="text-zinc-800 font-bold">React.js interface</span> for performance tracking, interview history, and resume management.
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">Code Sandbox</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    Live code execution & DSA drills.
+                  </p>
+                </div>
+
+                <div className="bg-white/90 backdrop-blur-md border border-rose-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-rose-50 text-rose-600 relative">
+                      <Bot className="w-3.5 h-3.5" />
+                      <span className="absolute top-0.5 right-0.5 w-1 h-1 rounded-full bg-rose-500 animate-ping" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-rose-600">04. COACH</span>
+                  </div>
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">24/7 AI Coach</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    Conversational advice & guidance.
+                  </p>
+                </div>
+
+                <div className="bg-white/90 backdrop-blur-md border border-emerald-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-emerald-50 text-emerald-600">
+                      <TrendingUp className="w-3.5 h-3.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-emerald-600">05. PROGRESS</span>
+                  </div>
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">Readiness Track</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    Readiness score & radar metrics.
+                  </p>
+                </div>
+
+                <div className="bg-white/90 backdrop-blur-md border border-amber-100 p-3 rounded-xl shadow-sm">
+                  <div className="flex items-center space-x-1.5 mb-1">
+                    <div className="p-1 rounded bg-amber-50 text-amber-600">
+                      <History className="w-3.5 h-3.5" />
+                    </div>
+                    <span className="text-[9px] font-mono font-bold text-amber-600">06. HISTORY</span>
+                  </div>
+                  <h5 className="text-xs font-bold text-zinc-900 font-outfit">Mock History</h5>
+                  <p className="text-[10px] text-zinc-500 font-outfit leading-tight mt-0.5">
+                    Session archives & scorecards.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Technical Highlights / Responsibilities Checklist */}
-            <div className="mt-16">
-              <h3 className="text-xl font-bold font-outfit text-zinc-900 text-center mb-8">Technical Implementation Details</h3>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 bg-white/70 backdrop-blur-sm border border-zinc-200/60 p-6 md:p-8 rounded-2xl">
+            {/* Featured Capabilities Section (Below 3D Animation) */}
+            <div className="max-w-5xl mx-auto mb-16 px-4">
+              <div className="text-center mb-8 sm:mb-10">
+                <div className="font-outfit text-xs text-accent-indigo uppercase font-semibold tracking-wider font-mono mb-1">Platform Core Features</div>
+                <h3 className="text-2xl sm:text-3xl font-bold font-outfit text-zinc-900">PrepAI Ecosystem & Capabilities</h3>
+                <p className="text-zinc-600 text-xs sm:text-sm md:text-base leading-relaxed font-outfit max-w-2xl mx-auto mt-2">
+                  An all-in-one AI platform featuring ATS Resume Sync, Speech-to-Text Mock Lab, Live Coding Sandbox, 24/7 AI Coach Chat, and automated readiness tracking.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-indigo-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+                    <FileCheck className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">Resume Matcher & ATS Audit</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Upload & synchronize candidate profiles. <strong className="text-zinc-800 font-semibold">Audit ATS compatibility thresholds</strong> and pinpoint key skills automatically.
+                  </p>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-teal-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center">
+                    <Mic className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">Speaking Interview Lab</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Practice voice interviews in a <strong className="text-zinc-800 font-semibold">sandbox speaking environment</strong> with real-time speech-to-text pronunciation insights.
+                  </p>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-purple-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center">
+                    <Code2 className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">AI Coding Sandbox</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Interactive technical coding environment with <strong className="text-zinc-800 font-semibold">live code execution</strong>, hints, and structured comment evaluation.
+                  </p>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-rose-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center">
+                    <Bot className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">24/7 AI Coach Chat</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Conversational AI assistance providing <strong className="text-zinc-800 font-semibold">instant answer refinements</strong>, behavioral tips, and personalized feedback.
+                  </p>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-emerald-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+                    <TrendingUp className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">Readiness & Skill Metrics</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Track overall <strong className="text-zinc-800 font-semibold">readiness index (0-100%)</strong>, technical skill radar charts, and targeted checklist benchmarks.
+                  </p>
+                </div>
+
+                <div className="bg-white/80 backdrop-blur-md border border-zinc-200/80 p-5 sm:p-6 rounded-2xl flex flex-col space-y-3 shadow-sm hover:shadow-md hover:border-amber-200 transition-all duration-300">
+                  <div className="w-10 h-10 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center">
+                    <History className="w-5 h-5" />
+                  </div>
+                  <h4 className="text-sm sm:text-base font-bold text-zinc-900 font-outfit">Mock History & Analytics</h4>
+                  <p className="text-xs text-zinc-600 leading-relaxed font-outfit">
+                    Comprehensive session archives, <strong className="text-zinc-800 font-semibold">detailed candidate scorecards</strong>, and historical performance tracking.
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Technical Implementation Details */}
+            <div className="mt-12 sm:mt-16">
+              <h3 className="text-xl sm:text-2xl font-bold font-outfit text-zinc-900 text-center mb-8">Technical Implementation Details</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-8 bg-white/80 backdrop-blur-md border border-zinc-200/80 p-6 md:p-8 rounded-2xl">
                 <div className="space-y-4">
                   <div className="flex items-start space-x-3">
                     <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
                     <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Developed a full-stack <strong className="text-zinc-800 font-bold">AI Interview Preparation Platform</strong> using <strong className="text-zinc-800 font-bold">React.js</strong>, <strong className="text-zinc-800 font-bold">Django REST Framework</strong>, and <strong className="text-zinc-800 font-bold">PostgreSQL</strong> to help users practice technical interviews.
+                      Developed a full-stack <strong className="text-zinc-800 font-bold">AI Interview Preparation Platform (PrepAI)</strong> using <strong className="text-zinc-800 font-bold">React.js</strong>, <strong className="text-zinc-800 font-bold">Django REST Framework</strong>, and <strong className="text-zinc-800 font-bold">PostgreSQL</strong>.
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
                     <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
                     <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Designed and implemented a responsive user interface with <strong className="text-zinc-800 font-bold">React.js</strong> for interview practice, resume management, and performance tracking.
+                      Built interactive modules including <strong className="text-zinc-800 font-bold">Resume Matcher</strong> for ATS keyword parsing, <strong className="text-zinc-800 font-bold">Interview Lab</strong> for speech practice, and <strong className="text-zinc-800 font-bold">Coding Sandbox</strong>.
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
@@ -893,31 +1017,25 @@ function App() {
                       Built secure RESTful APIs using <strong className="text-zinc-800 font-bold">Django REST Framework</strong> for user authentication, interview sessions, resume upload, and profile management.
                     </p>
                   </div>
-                  <div className="flex items-start space-x-3">
-                    <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
-                    <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Implemented <strong className="text-zinc-800 font-bold">JWT-based authentication</strong> to provide secure login, protected routes, and role-based access to application features.
-                    </p>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
-                    <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Developed resume upload and management functionality, allowing users to store and access resumes within the platform.
-                    </p>
-                  </div>
                 </div>
 
                 <div className="space-y-4">
                   <div className="flex items-start space-x-3">
                     <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
                     <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Integrated <strong className="text-zinc-800 font-bold">Generative AI APIs</strong> to generate interview questions and provide basic AI-assisted feedback during mock interview sessions.
+                      Implemented <strong className="text-zinc-800 font-bold">JWT-based authentication</strong> to provide secure login, protected routes, and candidate session isolation.
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
                     <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
                     <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Designed <strong className="text-zinc-800 font-bold">PostgreSQL</strong> database schemas to efficiently store user profiles, resumes, interview history, and performance reports.
+                      Integrated <strong className="text-zinc-800 font-bold">Generative AI APIs</strong> for real-time question synthesis, speech-to-text pronunciation insights, and candidate feedback reports.
+                    </p>
+                  </div>
+                  <div className="flex items-start space-x-3">
+                    <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
+                    <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
+                      Designed <strong className="text-zinc-800 font-bold">PostgreSQL</strong> database schemas to efficiently store candidate profiles, ATS scores, mock histories, and readiness metrics.
                     </p>
                   </div>
                   <div className="flex items-start space-x-3">
@@ -929,13 +1047,7 @@ function App() {
                   <div className="flex items-start space-x-3">
                     <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
                     <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Deployed the frontend on <strong className="text-zinc-800 font-bold">Vercel</strong> and backend on <strong className="text-zinc-800 font-bold">Render</strong>, configuring environment variables and production-ready API communication.
-                    </p>
-                  </div>
-                  <div className="flex items-start space-x-3">
-                    <span className="p-1 rounded-full bg-accent-indigo/10 text-accent-indigo mt-0.5"><CheckCircle2 className="w-4 h-4 shrink-0" /></span>
-                    <p className="text-xs md:text-sm text-zinc-650 leading-relaxed font-outfit">
-                      Used <strong className="text-zinc-800 font-bold">Git and GitHub</strong> for version control, project management, and collaborative development.
+                      Deployed frontend on <strong className="text-zinc-800 font-bold">Vercel</strong> and backend on <strong className="text-zinc-800 font-bold">Render</strong>, configuring production-ready environment variables and API communication.
                     </p>
                   </div>
                 </div>
@@ -955,7 +1067,7 @@ function App() {
                     <div>
                       <div className="text-[11px] font-bold text-zinc-700 font-outfit mb-1.5">Backend</div>
                       <div className="flex flex-wrap gap-1">
-                        {['Python', 'Django', 'Django REST Framework'].map((t, i) => (
+                        {['Python', 'Django', 'Django REST'].map((t, i) => (
                           <span key={i} className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200/50 text-[10px] font-mono text-zinc-600">{t}</span>
                         ))}
                       </div>
@@ -971,7 +1083,7 @@ function App() {
                     <div>
                       <div className="text-[11px] font-bold text-zinc-700 font-outfit mb-1.5">Authentication</div>
                       <div className="flex flex-wrap gap-1">
-                        {['JWT Authentication'].map((t, i) => (
+                        {['JWT Auth'].map((t, i) => (
                           <span key={i} className="px-2 py-0.5 rounded bg-zinc-100 border border-zinc-200/50 text-[10px] font-mono text-zinc-600">{t}</span>
                         ))}
                       </div>
@@ -997,7 +1109,6 @@ function App() {
               </div>
             </div>
           </div>
-
         </section>
       </motion.div>
     )}
